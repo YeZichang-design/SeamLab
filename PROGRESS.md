@@ -8,3 +8,6 @@ seamlab/{io,carve,cli,cases}.py，tests/test_images.py、test_mutations.py。pyt
 
 ## 3 界面
 app.py、.streamlit、tests/browser.py、docs/images、data、examples。python -m experiments.prepare 从 scikit-image 0.25.2 解包数据生成 8 张输入；python -m seamlab.cli examples/campus.png --width 320 --out demo.png，python -m streamlit run app.py，python -m tests.browser。首次字体缓存超时，首次实验室多行表达式触发 Streamlit 解析异常，改普通分支并等待异步页面完成。Chrome 重跑 1 套通过，8 次像素核验，含同名切图、重复预览、回放及 CLI 对照，见 results/browser.txt。下一步全量实验。
+
+## 4 自动实验
+f288828 冻结 experiments/{bench,run,plots}.py 和两个 JSON。实际依次执行 python -m experiments.run --config experiments/quick.json --root results 和 python -m experiments.run --config experiments/full.json --root results。quick 60 条计时，首次沙箱 CPU 查询被拒，机型由同机全量与独立复跑核对。full-c9bf13fc88 共 20183 数值行、48 对象行、96 照片输出、48 组共 240 正式计时，无缺组或失败。20% 左块裁剪面积 75%，DP 100%；320×240 删 64 条滚动版中位 294.51 ms，IQR 3.40 ms（resize 组）。归档 gallery、pairs、六图、空评价模板和 CSV。未组织人工评价。进入报告。

@@ -1,0 +1,4 @@
+question,image,A,B
+1,1,dp,crop
+2,1,dp,greedy
+3,1,linear,dp

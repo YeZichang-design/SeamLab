@@ -1,0 +1,17 @@
+scene,rate,method,object,area,error,visible,output
+left,20,linear,1,0.8,0.19999999999999996,1,left-20-linear.png
+left,20,crop,1,0.75,0.25,1,left-20-crop.png
+left,20,greedy,1,0.25,0.75,1,left-20-greedy.png
+left,20,dp,1,1.0,0.0,1,left-20-dp.png
+center,20,linear,1,0.8,0.19999999999999996,1,center-20-linear.png
+center,20,crop,1,1.0,0.0,1,center-20-crop.png
+center,20,greedy,1,1.0,0.0,1,center-20-greedy.png
+center,20,dp,1,1.0,0.0,1,center-20-dp.png
+edges,20,linear,1,0.8,0.19999999999999996,1,edges-20-linear.png
+edges,20,linear,2,0.8,0.19999999999999996,1,edges-20-linear.png
+edges,20,crop,1,0.0,,0,edges-20-crop.png
+edges,20,crop,2,0.0,,0,edges-20-crop.png
+edges,20,greedy,1,0.1,0.9,1,edges-20-greedy.png
+edges,20,greedy,2,1.0,0.0,1,edges-20-greedy.png
+edges,20,dp,1,1.0,0.0,1,edges-20-dp.png
+edges,20,dp,2,1.0,0.0,1,edges-20-dp.png

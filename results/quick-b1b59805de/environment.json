@@ -1,0 +1,37 @@
+{
+  "config": {
+    "seed": 101,
+    "limit": 50,
+    "photos": [
+      1
+    ],
+    "rates": [
+      20
+    ],
+    "groups": {
+      "single": [
+        160
+      ],
+      "resize": [
+        160
+      ],
+      "count": [
+        320
+      ]
+    },
+    "counts": [
+      1
+    ]
+  },
+  "digest": "b1b59805def80a01a11d7896dcfaa3a8c9df2f06abc30b2c25ef00f5dface405",
+  "cpu": "sysctl: sysctl fmt -1 1024 1: Operation not permitted",
+  "system": "macOS-26.2-arm64-arm-64bit",
+  "python": "3.11.15",
+  "packages": {
+    "numpy": "2.4.6",
+    "pillow": "13.0.0",
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.2"
+  },
+  "head": "c57e4b7337d45f84750406f885a64fb42a5f771b"
+}
