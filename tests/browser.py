@@ -1,7 +1,7 @@
 """Run after starting Streamlit and creating demo.png."""
 
 from playwright.sync_api import sync_playwright
-from seamlab.io import read, png
+from seamlab.io import read
 from seamlab.carve import resize
 from pathlib import Path
 import numpy as np
@@ -65,13 +65,14 @@ with sync_playwright() as pw:
         shot("compare" if i == 3 else "failure")
         click("缩放工作台")
     click("动态规划实验室")
-    wait(1600)
+    page.get_by_text("独立枚举 (1, 2, 2) · 与 DP 一致", exact=True).wait_for()
     shot("lab")
     click("B · 邻居变化")
-    wait(2000)
-    print(page.locator("body").inner_text())
+    page.get_by_text("底行 [3, 2]").wait_for()
+    page.get_by_text("底行 [3, 3]").wait_for()
     assert "[3, 2]" in page.locator("body").inner_text()
     click("C · 两轮最优")
+    page.get_by_text("联合枚举 70 组").wait_for()
     assert "70" in page.locator("body").inner_text()
     print("browser OK")
     browser.close()
