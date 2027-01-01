@@ -1,0 +1,44 @@
+pixel match (300, 400, 3)
+pixel match (300, 399, 3)
+pixel match (300, 320, 3)
+pixel match (300, 400, 3)
+pixel match (300, 400, 3)
+pixel match (300, 398, 3)
+pixel match (213, 320, 3)
+pixel match (123, 320, 3)
+Skip to main content
+SeamLab
+
+计算概论 B　 /　内容感知缩放
+
+导航
+
+缩放工作台
+
+动态规划实验室
+
+四种方法对比
+
+Deploy
+动态规划实验室
+
+实验
+
+A · 贪心陷阱
+
+B · 邻居变化
+
+C · 两轮最优
+
+输入 R 通道（G、B 为零）
+
+首轮能量
+
+重新计算
+
+第二缝 (1, 1)　代价 4　底行 [3, 3]
+
+沿用旧表 · 错误
+
+第二缝 (1, 2)　代价 6　底行 [3, 2]
+browser OK

@@ -1,0 +1,9 @@
+id,category,author,license,source,file,original,work,transform,sha256
+1,留白,SpaceX,PD,https://github.com/scikit-image/scikit-image/blob/v0.25.2/skimage/data/_fetchers.py,rocket.jpg,"(640, 427)","(320, 214)",RGB thumbnail LANCZOS 320,f12b1049c6f432d798b2b273dc8ccac8bab95e0492c8b8b604a7048b352c2cc0
+2,留白,Stefan van der Walt,PD,https://github.com/scikit-image/scikit-image/blob/v0.25.2/skimage/data/_fetchers.py,clock_motion.png,"(400, 300)","(320, 240)",RGB thumbnail LANCZOS 320,4985257c7b0ed34d05a51982511ed88e001a6b0d5c2edcfbb9a99eee608b8e7f
+3,边缘或多物,Rachel Michetti,CC0,https://github.com/scikit-image/scikit-image/blob/v0.25.2/skimage/data/_fetchers.py,coffee.png,"(600, 400)","(320, 213)",RGB thumbnail LANCZOS 320,768de712d6d5bc88ed9f2b6afd1bac465e38627c8dd356bc35528119cbc38f2b
+4,边缘或多物,NASA,PD,https://github.com/scikit-image/scikit-image/blob/v0.25.2/skimage/data/_fetchers.py,astronaut.png,"(512, 512)","(320, 320)",RGB thumbnail LANCZOS 320,1eafb42b4c98cf74c00facd6a4214f6ff55aa37dbf0a702f62b0636d21d622ec
+5,建筑或文字,Lav Varshney,CC0,https://github.com/scikit-image/scikit-image/blob/v0.25.2/skimage/data/_fetchers.py,camera.png,"(512, 512)","(320, 320)",RGB thumbnail LANCZOS 320,9c11d1b8dae7b3262a3487b766e3605cf500125d42284c0f2390ae16e33562bf
+6,建筑或文字,Wikipedia Corner.png,PD,https://github.com/scikit-image/scikit-image/blob/v0.25.2/skimage/data/_fetchers.py,text.png,"(448, 172)","(320, 123)",RGB thumbnail LANCZOS 320,386b7c1a25ff7743afb5457e6a409bc2cde76a78355de61e06d1f1f3099883b9
+7,纹理,linolafett,CC0,https://github.com/scikit-image/scikit-image/blob/v0.25.2/skimage/data/_fetchers.py,grass.png,"(512, 512)","(320, 320)",RGB thumbnail LANCZOS 320,c7bf231a1f440671f07c98b5c5dd3a6a9ef2859d99c1af240905ca38f0dd9aed
+8,纹理,Stefan van der Walt,CC0,https://github.com/scikit-image/scikit-image/blob/v0.25.2/skimage/data/_fetchers.py,chelsea.png,"(451, 300)","(320, 213)",RGB thumbnail LANCZOS 320,8eb0864d34cb7c68663457c9bc47fbc1bd47fbe385b59239c0db1f9149c23cd5

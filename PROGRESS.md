@@ -5,3 +5,6 @@
 
 ## 2 图像流程
 seamlab/{io,carve,cli,cases}.py，tests/test_images.py、test_mutations.py。python -m pytest -q → results/pipeline.txt 14 通过。python -m pytest -qs → results/mutations.txt，15 通过，六种内存变异全检出，B、C 符合参考。下一步实测交互。
+
+## 3 界面
+app.py、.streamlit、tests/browser.py、docs/images、data、examples。python -m experiments.prepare 从 scikit-image 0.25.2 解包数据生成 8 张输入；python -m seamlab.cli examples/campus.png --width 320 --out demo.png，python -m streamlit run app.py，python -m tests.browser。首次字体缓存超时，首次实验室多行表达式触发 Streamlit 解析异常，改普通分支并等待异步页面完成。Chrome 重跑 1 套通过，8 次像素核验，含同名切图、重复预览、回放及 CLI 对照，见 results/browser.txt。下一步全量实验。
