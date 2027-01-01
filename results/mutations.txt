@@ -1,0 +1,9 @@
+............unsigned mutant [[1, 1, 0]] restored [[255, 255, 0]]
+wrap mutant 0 restored 9
+missing mutant 9 restored 0
+trace mutant (3, 2, 2) restored (1, 2, 2)
+stale mutant [3, 2] restored [3, 3]
+negative mutant (2, 3, 3) restored rejected
+.20183 19683 2372 4
+..
+15 passed in 2.31s
