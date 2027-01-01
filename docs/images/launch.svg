@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="44" viewBox="0 0 196 44">
+  <rect width="196" height="44" rx="10" fill="#006955"/>
+  <path d="M19 15L30 22L19 29Z" fill="#a7f1c9"/>
+  <text x="42" y="28" font-family="system-ui,sans-serif" font-size="16" font-weight="600" fill="white">在线体验 SeamLab</text>
+</svg>

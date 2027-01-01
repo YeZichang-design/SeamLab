@@ -6,7 +6,11 @@ Content-Aware Image Resizing via Dynamic Programming
 
 北京大学 · 计算概论 B　　姓名 **叶子畅**　　院系 **工学院**
 
-GitHub [YeZichang-design/SeamLab](https://github.com/YeZichang-design/SeamLab)　　实验源码 f288828　　交付标签 [seamlab-v1.2](https://github.com/YeZichang-design/SeamLab/tree/seamlab-v1.2)
+GitHub [YeZichang-design/SeamLab](https://github.com/YeZichang-design/SeamLab)　　实验源码 f288828　　交付标签 [seamlab-v1.3](https://github.com/YeZichang-design/SeamLab/tree/seamlab-v1.3)
+
+![演示二维码](images/demo-qr.png)
+
+**[在线体验 SeamLab ↗](https://yezichang-design.github.io/SeamLab/)**　扫码或点击打开浏览器版。选图在设备上处理，最长边 640 px。下图和实验数据来自本地 Python 版。
 
 ## 01　怎样把照片放进更窄的版面
 
@@ -113,7 +117,9 @@ tests/test_mutations.py 仅在内存复制函数并替换一处行为，在相�
 
 底行换成 [0,2,0,1]。逐轮最优先取 (2,2) 花 1，再取 (0,0) 花 2。联合检查 10×7 = 70 种组合，先取 (0,1) 花 2，再取 (0,0) 花 0。首步改变了下一张表，故单步证明无法保证两步总和最小。
 
-Chrome 另做 8 次下载像素核对，覆盖重复预览、单步、批处理、回放、重置、改宽和同名异图。CLI 与 GUI 共用核心，该对照仅验证接口。六种错版也不能代表所有可能缺陷。
+本地 Streamlit 在 Chrome 另做 8 次下载像素核对，覆盖重复预览、单步、批处理、回放、重置、改宽和同名异图。CLI 与 GUI 共用核心，该对照仅验证接口。六种错版也不能代表所有可能缺陷。
+
+另在 GitHub Pages 的 JavaScript 版核对 8 次 PNG 下载，包括 DP、贪心和回放。发射场 PNG 的色彩配置曾改变解码数值，关闭自动色彩转换后样例与 Python 一致。浏览器平滑缩放与 Pillow 的插值不保证相同。
 
 ---
 
@@ -283,7 +289,7 @@ python -m experiments.run --config experiments/quick.json
 python -m experiments.run --config experiments/full.json
 ```
 
-示例名 campus.png 沿用接口，内容为发射场，400×300 输入应得到 320×300 无叠加 PNG。实验默认写 runs，续跑加 --resume。交付数据在 results/full-c9bf13fc88，原始计时 timing.csv、汇总 summary.csv、照片及摘要 photos.csv、对照 gallery.html。实验源码 f288828，报告与终验记录随后提交，以标签 seamlab-v1.2 标识本版。
+示例名 campus.png 沿用接口，内容为发射场，400×300 输入应得到 320×300 无叠加 PNG。实验默认写 runs，续跑加 --resume。交付数据在 results/full-c9bf13fc88，原始计时 timing.csv、汇总 summary.csv、照片及摘要 photos.csv、对照 gallery.html。实验源码 f288828，报告与终验记录随后提交，以标签 seamlab-v1.3 标识本版。
 
 ### 参考资料和复用边界
 
@@ -294,4 +300,4 @@ python -m experiments.run --config experiments/full.json
 
 ### AI 使用声明
 
-OpenAI Codex 依据用户材料完成代码生成、测试执行、交互调试、实验分析及初稿起草。实施方案标明数值参考由 AI 提供。配套脚本仅在项目外运行。本人（叶子畅）提供需求说明、实施方案与评语截图，明确验收边界与不得编造评价的要求；确认署名与版本后，在本机复跑 pytest（15 通过）、tests.audit（96 输出通过）、CLI（320×300）及例 A/B/C 与 uint8 检查，并通读核心源码。学习收获集中在：按行拓扑序与平局逆序对齐、uint8 绕回与滚动表仍需 int8 回溯表、删缝重算与多步反例、独立枚举与变异测试防误报。详细贡献、学习收获与四段可复核 Codex 协作记录见 docs/ai_usage.md。未编造手写代码经历或同学反馈。
+OpenAI Codex 依据用户材料完成浏览器版、自动化工作流、Python 代码生成、测试执行、交互调试、实验分析及初稿起草。实施方案标明数值参考由 AI 提供。配套脚本仅在项目外运行。本人（叶子畅）提供需求说明、实施方案与评语截图，明确验收边界与不得编造评价的要求；确认署名与版本后，在本机复跑 pytest（15 通过）、tests.audit（96 输出通过）、CLI（320×300）及例 A/B/C 与 uint8 检查，并通读核心源码。学习收获集中在：按行拓扑序与平局逆序对齐、uint8 绕回与滚动表仍需 int8 回溯表、删缝重算与多步反例、独立枚举与变异测试防误报。详细贡献、学习收获与四段可复核 Codex 协作记录见 docs/ai_usage.md。未编造手写代码经历或同学反馈。

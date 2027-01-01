@@ -1,14 +1,29 @@
 # SeamLab · 基于动态规划的图像内容感知缩放系统
 
-**交付版本 [seamlab-v1.2](https://github.com/YeZichang-design/SeamLab/tree/seamlab-v1.2)**　叶子畅 · 北京大学工学院。实验源码为 `f288828`，本版同步了个人复核记录、报告和提交清单。
+[![在线体验 SeamLab](docs/images/launch.svg)](https://yezichang-design.github.io/SeamLab/)
 
-给海报、文章栏或幻灯片缩窄照片时，先看哪部分会被删，再决定保留原比例、整体压缩还是删缝。仅处理静态 JPEG / PNG，保持高度。所有计算在本机进行，安装依赖后无需联网。
+[![SeamLab CI](https://github.com/YeZichang-design/SeamLab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/YeZichang-design/SeamLab/actions/workflows/ci.yml)
+[96 张照片对照](https://yezichang-design.github.io/SeamLab/gallery.html) · [课程报告 PDF](docs/report.pdf) · [答辩提纲](docs/defense.md) · [版本 v1.3](https://github.com/YeZichang-design/SeamLab/tree/seamlab-v1.3)
 
-![工作台](docs/images/desk.png)
+**叶子畅 · 北京大学工学院 · 计算概论 B**
+
+把一张横向活动照放进窄栏，既想留住两边的塔架，又不想把主体压瘦。SeamLab 让你先看即将删除的路径，再把结果与普通缩放、裁剪和贪心算法并排比较。
+
+| 手机扫码 | 一分钟体验 |
+|---|---|
+| <img src="docs/images/demo-qr.png" width="132" alt="在线演示二维码"> | ① [打开发射场样图](https://yezichang-design.github.io/SeamLab/)，预览青线，运行至 320 px，拖动时间轴回看。<br>② 进入动态规划实验室，观察代价 4 对 11，修改左上格重试。<br>③ 换成咖啡，目标宽度设为 208 px，检查碟沿的局部扭曲。 |
+
+![本地 Streamlit 工作台](docs/images/desk.png)
+
+## 在线与离线的区别
+
+- **GitHub Pages** 使用 web/ 内的 JavaScript 实现，选图在浏览器处理，不上传给应用服务器。演示面向静态 JPEG 和 PNG，文件上限 10 MB，工作图最长边 640 px。教学页可编辑 3×3 反例 A，B 和 C 为讲解。普通平滑缩放由浏览器实现，解码、预缩放和插值可能与 Pillow 不同。
+- **本地 Python** 提供完整 Streamlit 实验室、逐行回溯、反例 B/C 计算、命令行和可复现实验。报告数据来自 Python 实验源码 `f288828`。安装依赖后可离线运行。
+- **验证范围** 见 [浏览器验证记录](results/pages.txt) 和 [复审表](docs/reviews.md)。安装 Chrome 后可执行 `python -m tests.pages https://yezichang-design.github.io/SeamLab/`。该命令先核查 20,183 个矩阵的路径与代价，再用公开样图检查 8 次下载、换图、矩阵、回放及 375 px 视口。
 
 ## 五分钟复现
 
-在项目根目录使用 Python 3.11（实测 3.11.15、macOS arm64、Apple M4），创建并激活虚拟环境。Windows 可用 py -3.11 和 .venv/Scripts/activate。其他系统未实测。主要依赖固定在 requirements.txt，完整实测包版本见 results/installed.txt。
+在项目根目录使用 Python 3.11（实测 3.11.15、macOS arm64、Apple M4），创建并激活虚拟环境。Windows 可用 py -3.11 和 .venv/Scripts/activate。GitHub Actions 在 Ubuntu、Windows 和 macOS 上分别调度安装、pytest、审计、CLI 与 quick 实验，Linux 另做浏览器核对。各平台状态以页面顶部的 CI 链接为准。主要依赖固定在 requirements.txt，完整实测包版本见 results/installed.txt。
 
 ```bash
 python3.11 -m venv .venv

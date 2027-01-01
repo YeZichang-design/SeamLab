@@ -1,0 +1,11 @@
+DP and greedy costs and paths match on 20183 matrices
+pixel match (300, 400, 3)
+pixel match (300, 399, 3)
+pixel match (300, 320, 3)
+pixel match (300, 400, 3)
+pixel match (300, 396, 3)
+pixel match (300, 396, 3)
+pixel match (213, 320, 3)
+pixel match (123, 320, 3)
+Maximum gradient 1530 displayed correctly
+browser demo passed

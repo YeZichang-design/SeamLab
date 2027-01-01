@@ -1,6 +1,9 @@
 """Run against a local preview or the deployed Pages URL, using Chrome."""
 
 import sys
+import csv
+import json
+from ast import literal_eval
 import numpy as np
 from playwright.sync_api import sync_playwright, expect
 from seamlab.carve import resize
@@ -22,6 +25,34 @@ with sync_playwright() as pw:
         assert np.array_equal(actual, a)
         print("pixel match", a.shape, flush=True)
 
+    # Test the actual deployed module against the frozen independent oracle.
+    with open("results/full-c9bf13fc88/optimality.csv", encoding="utf-8") as f:
+        cases = [
+            [
+                json.loads(row["E"]),
+                int(row["oracle"]),
+                literal_eval(row["path"]),
+                int(row["greedy"]),
+                literal_eval(row["greedy_path"]),
+            ]
+            for row in csv.DictReader(f)
+        ]
+    assert len(cases) == 20183
+    for start in range(0, len(cases), 1000):
+        mismatch = p.evaluate(
+            """async cases => {
+          const {solve}=await import('./core.js');
+          return cases.findIndex(([e,c,cols,g,greedy])=>{
+             const d=solve(e.flat(),e[0].length,"dp");
+             const local=solve(e.flat(),e[0].length,"greedy");
+             return d.cost!==c || d.cols.join()!==cols.join() ||
+                    local.cost!==g || local.cols.join()!==greedy.join();
+          });
+        }""",
+            cases[start : start + 1000],
+        )
+        assert mismatch == -1, start + mismatch
+    print("DP and greedy costs and paths match on", len(cases), "matrices")
     a = read("examples/campus.png")
     check(a)
     p.click("#step")
@@ -59,6 +90,17 @@ with sync_playwright() as pw:
         )
         expect(p.locator("#status")).to_contain_text(f"320 × {len(b)}")
         check(b)
+    # Checkerboard corner reaches the exact display maximum of 1530.
+    edge = np.zeros((2, 2, 3), np.uint8)
+    edge[0, 0] = 255
+    p.set_input_files(
+        "#file", dict(name="corner.png", mimeType="image/png", buffer=png(edge))
+    )
+    expect(p.locator("#status")).to_contain_text("2 × 2")
+    assert p.locator("#heat").evaluate(
+        "c=>Array.from(c.getContext('2d').getImageData(0,0,1,1).data)"
+    ) == [255, 248, 171, 255]
+    print("Maximum gradient 1530 displayed correctly")
     assert not errors, errors
     print("browser demo passed")
     browser.close()

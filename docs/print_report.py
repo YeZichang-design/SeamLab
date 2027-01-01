@@ -20,6 +20,8 @@ td,th{padding:3px;border-bottom:1px solid #bdd6d4;text-align:left}
 th{background:#e5f3f0}
 img{display:block;margin:8px auto;max-width:100%;max-height:121mm}
 img[alt^='图表']{display:inline-block;width:46%}
+img[alt="演示二维码"]{float:right;width:26mm;margin:0 0 2mm 4mm}
+img[alt="工作台实测"]{max-height:103mm}
 img[alt="四种结果"]{max-height:98mm} img[alt^="样本"]{display:inline-block;max-height:53mm;max-width:31%}
 blockquote,pre{margin:12px 0;padding:9px 14px;background:#edf6f4;border-left:3px solid #087d70}
 pre{font-size:9pt;white-space:pre-wrap}

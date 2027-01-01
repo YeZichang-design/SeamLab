@@ -30,3 +30,10 @@ README、docs/report.md、docs/report.pdf、docs/{defense,ai_usage,reviews}.md�
 承接 677bbfc 的个人贡献记录。叶子畅本人确认已复跑测试、审计、CLI、A/B/C 和 uint8 检查，通读核心与交互代码。该确认取代旧版的待补说明。依据实施方案第 7.6 节注明 AI 数值参考的来源边界。同步 README、docs/ai_usage.md、docs/submission.md、docs/report.md 和 PDF。自评文档项由 8 调整至 9，仍保留单平台验证限制。未变更核心、样本或实验数据。
 
 python docs/tables.py 更新表格，python -m tests.audit 通过链接及 96 份输出检查，python -m pytest -q 为 15 通过、无失败跳过。python docs/print_report.py 生成 12 页 PDF，已检查首末页及版本链接。旧标签与历史压缩包保留。未部署在线服务或提交 Canvas。
+
+## 第二阶段 · 公开交互演示与复审
+
+- 在 web/ 独立实现浏览器工作台、3×3 教学交互和四方法对照。发布目标为 GitHub Pages，使用本地 Canvas 处理图片，保留 Streamlit 完整实验室和离线入口。GitHub 主页指向 https://yezichang-design.github.io/SeamLab/ 。首次 Pages 工作流 53160057813 成功。
+- tests/pages.py 先对本机 HTTP 预览执行，再运行 python -m tests.pages https://yezichang-design.github.io/SeamLab/。首次原图像素对照和咖啡换图失败，分别修复解码色彩转换和热图色板索引。重测 20,183 个矩阵、8 次下载及最大能量端点通过，见 results/pages.txt。
+- .github/workflows/ci.yml 配置三平台 Python 3.11 检查。Ubuntu、Windows 已有远程通过记录；macos-latest 任务等待时间长，后续指定 macos-15，远程结果按各次 CI 记录查阅。Linux 追加 Chrome 对拍。完整实验数据没有重算或改写。
+- README、docs/reviews.md、docs/ai_usage.md、docs/submission.md 及原稿同步到 seamlab-v1.3。python docs/tables.py 和 python docs/print_report.py 更新原稿与 12 页 PDF。使用临时安装的 qrcode 8.3.1 生成入口图，zxing-cpp 3.2.3 从 PDF 首页渲染图解出正确的公开演示地址。未进行 Canvas 提交。
