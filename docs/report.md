@@ -6,7 +6,7 @@ Content-Aware Image Resizing via Dynamic Programming
 
 北京大学 · 计算概论 B　　姓名 **叶子畅**　　院系 **工学院**
 
-GitHub [YeZichang-design/SeamLab](https://github.com/YeZichang-design/SeamLab)　　实验源码 f288828　　交付标签 seamlab-v1.1
+GitHub [YeZichang-design/SeamLab](https://github.com/YeZichang-design/SeamLab)　　实验源码 f288828　　交付标签 [seamlab-v1.2](https://github.com/YeZichang-design/SeamLab/tree/seamlab-v1.2)
 
 ## 01　怎样把照片放进更窄的版面
 
@@ -283,7 +283,7 @@ python -m experiments.run --config experiments/quick.json
 python -m experiments.run --config experiments/full.json
 ```
 
-示例名 campus.png 沿用接口，内容为发射场，400×300 输入应得到 320×300 无叠加 PNG。实验默认写 runs，续跑加 --resume。交付数据在 results/full-c9bf13fc88，原始计时 timing.csv、汇总 summary.csv、照片及摘要 photos.csv、对照 gallery.html。实验源码 f288828，报告与终验记录随后提交，以标签 seamlab-v1.1 标识本版。本人补填后须同步更新提交标签与 PDF。
+示例名 campus.png 沿用接口，内容为发射场，400×300 输入应得到 320×300 无叠加 PNG。实验默认写 runs，续跑加 --resume。交付数据在 results/full-c9bf13fc88，原始计时 timing.csv、汇总 summary.csv、照片及摘要 photos.csv、对照 gallery.html。实验源码 f288828，报告与终验记录随后提交，以标签 seamlab-v1.2 标识本版。
 
 ### 参考资料和复用边界
 
@@ -294,4 +294,4 @@ python -m experiments.run --config experiments/full.json
 
 ### AI 使用声明
 
-OpenAI Codex 依据用户材料完成代码生成、测试执行、交互调试、实验分析及初稿起草。独立参考程序仅在项目外运行。本人（叶子畅）提供需求说明、实施方案与评语截图，明确验收边界与不得编造评价的要求；确认署名与版本后，在本机复跑 pytest（15 通过）、tests.audit（96 输出通过）、CLI（320×300）及例 A/B/C 与 uint8 检查，并通读核心源码。学习收获集中在：按行拓扑序与平局逆序对齐、uint8 绕回与滚动表仍需 int8 回溯表、删缝重算与多步反例、独立枚举与变异测试防误报。详细贡献、学习收获与四段可复核 Codex 协作记录见 docs/ai_usage.md。未编造手写代码经历或同学反馈。
+OpenAI Codex 依据用户材料完成代码生成、测试执行、交互调试、实验分析及初稿起草。实施方案标明数值参考由 AI 提供。配套脚本仅在项目外运行。本人（叶子畅）提供需求说明、实施方案与评语截图，明确验收边界与不得编造评价的要求；确认署名与版本后，在本机复跑 pytest（15 通过）、tests.audit（96 输出通过）、CLI（320×300）及例 A/B/C 与 uint8 检查，并通读核心源码。学习收获集中在：按行拓扑序与平局逆序对齐、uint8 绕回与滚动表仍需 int8 回溯表、删缝重算与多步反例、独立枚举与变异测试防误报。详细贡献、学习收获与四段可复核 Codex 协作记录见 docs/ai_usage.md。未编造手写代码经历或同学反馈。

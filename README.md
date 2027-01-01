@@ -1,5 +1,7 @@
 # SeamLab · 基于动态规划的图像内容感知缩放系统
 
+**交付版本 [seamlab-v1.2](https://github.com/YeZichang-design/SeamLab/tree/seamlab-v1.2)**　叶子畅 · 北京大学工学院。实验源码为 `f288828`，本版同步了个人复核记录、报告和提交清单。
+
 给海报、文章栏或幻灯片缩窄照片时，先看哪部分会被删，再决定保留原比例、整体压缩还是删缝。仅处理静态 JPEG / PNG，保持高度。所有计算在本机进行，安装依赖后无需联网。
 
 ![工作台](docs/images/desk.png)
