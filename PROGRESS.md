@@ -11,3 +11,6 @@ app.py、.streamlit、tests/browser.py、docs/images、data、examples。python 
 
 ## 4 自动实验
 f288828 冻结 experiments/{bench,run,plots}.py 和两个 JSON。实际依次执行 python -m experiments.run --config experiments/quick.json --root results 和 python -m experiments.run --config experiments/full.json --root results。quick 60 条计时，首次沙箱 CPU 查询被拒，机型由同机全量与独立复跑核对。full-c9bf13fc88 共 20183 数值行、48 对象行、96 照片输出、48 组共 240 正式计时，无缺组或失败。20% 左块裁剪面积 75%，DP 100%；320×240 删 64 条滚动版中位 294.51 ms，IQR 3.40 ms（resize 组）。归档 gallery、pairs、六图、空评价模板和 CSV。未组织人工评价。进入报告。
+
+## 5 文档
+README、docs/report.md、docs/report.pdf、docs/{defense,ai_usage,reviews}.md。python docs/tables.py 从归档 CSV 更新表格；python docs/print_report.py 用 Chrome 本地打印。首次 15 页有拆表和孤页，调整后 12 页，PyMuPDF 逐页提取和渲染预览已检查。姓名、院系、链接和个人贡献仍待填。下一步按 Git 快照复现。
