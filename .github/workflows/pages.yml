@@ -1,0 +1,32 @@
+name: Publish browser demo
+on:
+  push:
+    branches: [main]
+    paths: ['web/**', 'data/**', 'examples/campus.png', 'docs/report.pdf', 'results/full-c9bf13fc88/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          mkdir public
+          cp web/* data/*.png examples/campus.png docs/report.pdf public/
+          cp -r results/full-c9bf13fc88/{gallery.html,photos} public/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@v4

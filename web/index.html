@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SeamLab · 图像内容感知缩放</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="row"><strong><i>∿</i> SeamLab</strong>
+<nav><button class="active" data-tab="studio">缩放工作台</button><button data-tab="lab">动态规划实验室</button><button data-tab="compare">四种方法对比</button></nav>
+<a href="https://github.com/YeZichang-design/SeamLab">GitHub ↗</a></div></header>
+<main>
+<section id="controls">
+<div class="row"><div><small>01　/　CONTENT-AWARE RESIZING</small><h1>给照片换个宽度</h1></div>
+<div class="row"><select id="sample" aria-label="样图"><option value="" disabled>本机图片</option><option selected value="campus">发射场</option><option value="2">时钟</option><option value="3">咖啡</option><option value="4">宇航员</option><option value="5">摄影者</option><option value="6">手稿</option><option value="7">草地</option><option value="8">猫咪</option></select>
+<label class="btn">选择本机图片<input type="file" id="file" accept="image/png,image/jpeg"></label></div></div>
+<p class="muted" id="source">载入样图中…</p>
+<div class="row panel">
+<label>目标宽度 <input id="width" type="number" min="1" step="1"> px</label>
+<input id="range" type="range" min="1" aria-label="目标宽度滑块">
+<select id="method" aria-label="选缝方法"><option value="dp">动态规划</option><option value="greedy">贪心</option></select>
+<button id="step">删除一步</button><button id="run" class="primary">运行至目标</button><button id="reset">重置</button>
+</div></section>
+<p id="error" role="alert"></p>
+<section id="studio">
+<div class="grid">
+<article><div class="row"><b>当前图像</b><label><input id="overlay" type="checkbox" checked> 显示候选缝</label></div><canvas id="picture"></canvas></article>
+<article><div class="row"><b>能量热力图</b><span>0 <em></em> 1530</span></div><canvas id="heat"></canvas></article>
+</div>
+<div class="row panel"><output id="status" aria-live="polite"></output><input id="time" type="range" min="0" value="0" max="0" aria-label="回放步数"><button id="save">下载当前 PNG ↓</button></div>
+<details><summary>原图与累计删除区域</summary><div class="grid"><canvas id="original"></canvas><canvas id="removed"></canvas></div></details>
+</section>
+<section id="compare" hidden><p>四种方法使用相同目标尺寸。点击图片下方按钮可下载无标记 PNG。</p><div class="grid" id="outputs"></div></section>
+<section id="lab" hidden>
+<small>02　/　DYNAMIC PROGRAMMING</small><h1>为什么贪心会走错？</h1>
+<p>修改一格能量，观察累计表和两条路径。列号从 0 开始，平局取左。</p>
+<div class="grid"><article><h2>输入能量 E</h2><div id="matrix" class="matrix"></div><p id="costs"></p><button id="restore">恢复反例 A</button></article>
+<article><h2>累计代价 D</h2><div id="table" class="matrix"></div><p>绿色底色为 DP，橙色下划线为贪心。点格查看前驱。</p><output id="explain"></output></article></div>
+<article><h2>两个关于第二步的反例</h2><p>B　红通道上行全零、底行 [3, 0, 2, 3]。每次重算得到 [3, 3]，复用旧表得到 [3, 2]。只看尺寸检查不出这个错误。</p><p>C　底行换成 [0, 2, 0, 1]。逐次选最优花费 3，联合枚举 70 种组合只需 2。第一条缝会改变第二轮的输入。</p></article>
+</section>
+<footer>叶子畅　·　北京大学工学院　 /　计算概论 B　　<a href="gallery.html">96 张实验对照 ↗</a>　<a href="report.pdf">报告 PDF ↗</a><p>浏览器本地处理 · 静态 JPEG / PNG，最长边 640 px。完整实验和命令行见 GitHub。</p></footer>
+</main>
+<script type="module" src="app.js"></script>
+</html>
