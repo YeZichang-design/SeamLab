@@ -4,9 +4,9 @@
 
 Content-Aware Image Resizing via Dynamic Programming
 
-北京大学 · 计算概论 B　　姓名 **【待填】**　　院系 **【待填】**
+北京大学 · 计算概论 B　　姓名 **叶子畅**　　院系 **工学院**
 
-GitHub **【待填可访问链接】**　　实验源码 f288828　　交付标签 seamlab-v1
+GitHub [YeZichang-design/SeamLab](https://github.com/YeZichang-design/SeamLab)　　实验源码 f288828　　交付标签 seamlab-v1.1
 
 ## 01　怎样把照片放进更窄的版面
 
@@ -283,7 +283,7 @@ python -m experiments.run --config experiments/quick.json
 python -m experiments.run --config experiments/full.json
 ```
 
-示例名 campus.png 沿用接口，内容为发射场，400×300 输入应得到 320×300 无叠加 PNG。实验默认写 runs，续跑加 --resume。交付数据在 results/full-c9bf13fc88，原始计时 timing.csv、汇总 summary.csv、照片及摘要 photos.csv、对照 gallery.html。实验源码 f288828，报告与终验记录随后提交，以本地标签 seamlab-v1 标识本版。本人补填后须同步更新提交标签与 PDF。
+示例名 campus.png 沿用接口，内容为发射场，400×300 输入应得到 320×300 无叠加 PNG。实验默认写 runs，续跑加 --resume。交付数据在 results/full-c9bf13fc88，原始计时 timing.csv、汇总 summary.csv、照片及摘要 photos.csv、对照 gallery.html。实验源码 f288828，报告与终验记录随后提交，以标签 seamlab-v1.1 标识本版。本人补填后须同步更新提交标签与 PDF。
 
 ### 参考资料和复用边界
 

@@ -15,8 +15,8 @@
 
 ## Canvas
 
-- [ ] 在 docs/report.md 填姓名、院系、可访问的 GitHub 项目链接；在 README、报告、docs/ai_usage.md 写清本人实际设计、验证和修改，核实引用。请勿公开学号、密钥或原始评语截图。
+- [ ] 在 README、报告、docs/ai_usage.md 写清本人实际设计、验证和修改，核实引用。请勿公开学号、密钥或原始评语截图。
 - [ ] 亲自重现 A、B、C，核对照片判断和 AI 协作记录，按 docs/defense.md 计时演练。检查 Canvas 最新截止时间及要求。
-- [ ] 当前 seamlab-v1 为本地交付标签。个人补充后为提交版选新标签，先写进报告，再执行 python docs/tables.py 与 python docs/print_report.py，复查分页和截图后提交并打对应标签。
-- [ ] 本人决定何时发布仓库，确认评阅者可访问该版本、依赖、图片和结果。用无登录窗口或评阅账号复核链接。
+- [ ] 当前 seamlab-v1.1 为公开版本标签。个人补充后为提交版选新标签，先写进报告，再执行 python docs/tables.py 与 python docs/print_report.py，复查分页和截图后提交并打对应标签。
+- [ ] 确认评阅者可访问该版本、依赖、图片和结果。用无登录窗口或评阅账号复核链接。
 - [ ] 上传同版本的 docs/report.pdf 及 docs/report.md 可编辑原稿；若需离线浏览原稿，另附包含 docs、data、results 的完整项目归档。确认 PDF 中含截图、启动命令、版本和链接。预览附件再确认提交。

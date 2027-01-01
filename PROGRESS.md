@@ -21,3 +21,6 @@ README、docs/report.md、docs/report.pdf、docs/{defense,ai_usage,reviews}.md�
 - 对含文档的 97d1864 再次 git archive 安装，pip check 正常，15 通过，浏览器 8 次像素比对通过，A 页未完成渲染时触发切换，B 文字断言失败。0246fb6 在 tests/browser.py 对 A、B、C 增加结果可见性等待，保留原有断言。Streamlit AppTest 另验 6×6 恢复 A、完成后切对比再返回，均正常。
 - 检查 .gitignore、已跟踪清单、文档图片及 HTML 引用、PDF 外链、仓库文本中机器路径和敏感字段。未包含原始评价截图、个人账号、虚拟环境或教师原文。自评和待办见 docs/submission.md。
 - 0246fb6 导出到另一全新临时目录，按同一方式安装和 pip check，python -m pytest -q 15 通过、零失败跳过，CLI 320×300。python -m streamlit run app.py --server.port 8513，python -m tests.browser 8513 实测通过，8 次下载相符，A/B/C 页面结果核对成功。复跑 quick、python docs/tables.py 和 python docs/print_report.py 成功，原稿字节相同，两份 PDF 均为 12 页且逐页提取文字相同。见 results/clean.txt。终验提交只补充说明、清单和记录。标签 seamlab-v1。本地交付，未推送。
+
+## 公开版本 seamlab-v1.1
+经本人授权，更新姓名、院系、GitHub 链接与版本标签。python docs/print_report.py 重建 12 页 PDF，核对首页署名与链接。算法与实验数据未变，个人贡献仍待本人补填。
