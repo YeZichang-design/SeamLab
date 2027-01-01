@@ -43,7 +43,7 @@ python -m experiments.run --config experiments/full.json
 
 [素材清单](data/manifest.csv)按 scikit-image 0.25.2 数据模块逐项记录作者及许可，PD 为公有领域，CC0 为公共领域贡献。仅复用图片，不依赖其算法。可选重建方式为解压同版本 wheel，执行 python -m experiments.prepare 路径/skimage/data。Pillow 编解码及双线性插值，NumPy 矩阵，Streamlit 交互，Matplotlib 与 pandas 绘图统计。算法思想来自 [Avidan 与 Shamir 2007](https://www.merl.com/publications/TR2007-087)，对照设计参考 [Rubinstein 等 2010](https://igl.ethz.ch/projects/retargeting/RetargetMe/retBenchmark.pdf)。
 
-OpenAI Codex 参与核心实现、交互、测试、执行、分析及文档。本人设计、复核与修改 **【待本人补填】**。详见 [AI 记录](docs/ai_usage.md)、[四图审查](docs/reviews.md)、[原稿](docs/report.md)、[PDF](docs/report.pdf)、[答辩](docs/defense.md) 和 [阶段记录](PROGRESS.md)。报告从 docs/report.md 用 python docs/print_report.py 在 Chrome 打印，更新实验表时先运行 python docs/tables.py。
+OpenAI Codex 参与核心实现、交互、测试、执行、分析及初稿编写。本人（叶子畅）负责提供需求材料与验收边界、确认署名与公开版本，并在交付后复跑测试/审计/CLI、核对反例 A/B/C 与通读核心代码。具体个人贡献、学习收获与协作记录见 [AI 记录](docs/ai_usage.md)，另见 [四图审查](docs/reviews.md)、[原稿](docs/report.md)、[PDF](docs/report.pdf)、[答辩](docs/defense.md) 和 [阶段记录](PROGRESS.md)。报告从 docs/report.md 用 python docs/print_report.py 在 Chrome 打印，更新实验表时先运行 python docs/tables.py。
 
 ## 交付复核
 
