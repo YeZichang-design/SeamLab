@@ -1,0 +1,3 @@
+Markdown and galleries linked; input digests verified
+96 outputs verified
+Matched four deterministic CSVs, pixels of 96 photos and 36 geometry outputs, and 240 timing keys

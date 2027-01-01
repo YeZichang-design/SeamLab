@@ -1,0 +1,26 @@
+No broken requirements found.
+...............                                                          [100%]
+15 passed in 10.93s
+320 × 300
+pixel match (300, 400, 3)
+pixel match (300, 399, 3)
+pixel match (300, 320, 3)
+pixel match (300, 400, 3)
+pixel match (300, 400, 3)
+pixel match (300, 398, 3)
+pixel match (213, 320, 3)
+pixel match (123, 320, 3)
+browser OK
+runs/quick-b1b59805de
+single 160 0 scalar
+single 160 0 full
+single 160 0 dp
+single 160 0 greedy
+resize 160 32 scalar
+resize 160 32 full
+resize 160 32 dp
+resize 160 32 greedy
+count 320 1 scalar
+count 320 1 full
+count 320 1 dp
+count 320 1 greedy

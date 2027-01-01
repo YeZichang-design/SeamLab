@@ -44,3 +44,7 @@ python -m experiments.run --config experiments/full.json
 [素材清单](data/manifest.csv)按 scikit-image 0.25.2 数据模块逐项记录作者及许可，PD 为公有领域，CC0 为公共领域贡献。仅复用图片，不依赖其算法。可选重建方式为解压同版本 wheel，执行 python -m experiments.prepare 路径/skimage/data。Pillow 编解码及双线性插值，NumPy 矩阵，Streamlit 交互，Matplotlib 与 pandas 绘图统计。算法思想来自 [Avidan 与 Shamir 2007](https://www.merl.com/publications/TR2007-087)，对照设计参考 [Rubinstein 等 2010](https://igl.ethz.ch/projects/retargeting/RetargetMe/retBenchmark.pdf)。
 
 OpenAI Codex 参与核心实现、交互、测试、执行、分析及文档。本人设计、复核与修改 **【待本人补填】**。详见 [AI 记录](docs/ai_usage.md)、[四图审查](docs/reviews.md)、[原稿](docs/report.md)、[PDF](docs/report.pdf)、[答辩](docs/defense.md) 和 [阶段记录](PROGRESS.md)。报告从 docs/report.md 用 python docs/print_report.py 在 Chrome 打印，更新实验表时先运行 python docs/tables.py。
+
+## 交付复核
+
+执行 `python -m tests.audit` 可检查本地链接、清单摘要、照片尺寸和输出摘要；另给出新跑出的 full 目录作参数，可对比四份确定性 CSV、132 张图和 240 个计时条件。详见 [终验结果](results/audit.txt)、[第二轮原始计时](results/reproduction.csv) 和 [Canvas 清单与自评](docs/submission.md)。第二轮同机独立环境的 320×240、20% 缩窄、滚动 DP 中位数为 401.01 ms，首轮为 294.51 ms；两轮负载不同，不把单次速度作为机器保证。

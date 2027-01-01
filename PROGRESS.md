@@ -14,3 +14,10 @@ f288828 冻结 experiments/{bench,run,plots}.py 和两个 JSON。实际依次执
 
 ## 5 文档
 README、docs/report.md、docs/report.pdf、docs/{defense,ai_usage,reviews}.md。python docs/tables.py 从归档 CSV 更新表格；python docs/print_report.py 用 Chrome 本地打印。首次 15 页有拆表和孤页，调整后 12 页，PyMuPDF 逐页提取和渲染预览已检查。姓名、院系、链接和个人贡献仍待填。下一步按 Git 快照复现。
+
+## 6 干净复现和终审
+- 对 f288828 用 git archive 导出空目录，全新 Python 3.11 venv，以 pip download 缓存的 wheels 设置 PIP_NO_INDEX=1 和 PIP_FIND_LINKS 后执行 python -m pip install -r requirements.txt、python -m pip check、python -m pytest -q（15 通过）、README 示例 CLI（320×300）、python -m experiments.run --config experiments/quick.json 与 python -m experiments.run --config experiments/full.json。两套配置均完成。主实验与复现部分并行，同一机器，不等于跨平台验证。
+- python -m tests.audit 加第二轮 full 目录，见 results/audit.txt。四份确定性 CSV 完全一致，照片 96、几何输出 36 逐像素一致，240 个计时条件全符。第二轮各次毫秒数据另存 results/reproduction.csv。git diff f288828 限定 seamlab、app.py、experiments、data、examples、requirements.txt 为空，后续修改不影响实验。
+- 对含文档的 97d1864 再次 git archive 安装，pip check 正常，15 通过，浏览器 8 次像素比对通过，A 页未完成渲染时触发切换，B 文字断言失败。0246fb6 在 tests/browser.py 对 A、B、C 增加结果可见性等待，保留原有断言。Streamlit AppTest 另验 6×6 恢复 A、完成后切对比再返回，均正常。
+- 检查 .gitignore、已跟踪清单、文档图片及 HTML 引用、PDF 外链、仓库文本中机器路径和敏感字段。未包含原始评价截图、个人账号、虚拟环境或教师原文。自评和待办见 docs/submission.md。
+- 0246fb6 导出到另一全新临时目录，按同一方式安装和 pip check，python -m pytest -q 15 通过、零失败跳过，CLI 320×300。python -m streamlit run app.py --server.port 8513，python -m tests.browser 8513 实测通过，8 次下载相符，A/B/C 页面结果核对成功。复跑 quick、python docs/tables.py 和 python docs/print_report.py 成功，原稿字节相同，两份 PDF 均为 12 页且逐页提取文字相同。见 results/clean.txt。终验提交只补充说明、清单和记录。标签 seamlab-v1。本地交付，未推送。
